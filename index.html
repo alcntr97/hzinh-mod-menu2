@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HZINH MOD</title>
+
+<!-- ÍCONE / FOTINHA -->
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<style>
+body {
+  margin: 0;
+  background: #0b0014;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.menu {
+  width: 360px;
+  margin: 40px auto;
+  background: #1f0038;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 25px #9333ea;
+}
+
+h1 {
+  text-align: center;
+  color: #c084fc;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #2d0059;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #7c3aed;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  background: #2d0059;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.toggle button {
+  border: none;
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+
+.on { background: green; }
+.off { background: red; }
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+  <h1>HZINH MOD</h1>
+
+  <div class="tabs">
+    <button class="active" onclick="openTab('hs', this)">HS</button>
+    <button onclick="openTab('esp', this)">ESP</button>
+  </div>
+
+  <!-- ABA HS -->
+  <div id="hs" class="section active">
+    <div class="toggle"><span>HS Pescoço</span><button class="off" onclick="toggle(this)">OFF</button></div>
+    <div class="toggle"><span>HS Peito</span><button class="off" onclick="toggle(this)">OFF</button></div>
+    <div class="toggle"><span>HS Full Capa</span><button class="off" onclick="toggle(this)">OFF</button></div>
+    <div class="toggle"><span>Bala Mágica</span><button class="off" onclick="toggle(this)">OFF</button></div>
+    <div class="toggle"><span>HS Saci</span><button class="off" onclick="toggle(this)">OFF</button></div>
+  </div>
+
+  <!-- ABA ESP -->
+  <div id="esp" class="section">
+    <div class="toggle"><span>ESP Box</span><button class="off" onclick="toggle(this)">OFF</button></div>
+    <div class="toggle"><span>ESP Skeleton</span><button class="off" onclick="toggle(this)">OFF</button></div>
+  </div>
+</div>
+
+<script>
+function toggle(btn) {
+  if (btn.classList.contains("off")) {
+    btn.className = "on";
+    btn.innerText = "ON";
+  } else {
+    btn.className = "off";
+    btn.innerText = "OFF";
+  }
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>
